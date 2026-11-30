@@ -1,0 +1,6 @@
+Machine Learning - Course 3
+
+Supervised learning uses labeled training examples.
+Unsupervised learning discovers patterns without labeled targets.
+Overfitting occurs when a model learns the training data too specifically and performs poorly on new data.
+Cross-validation helps estimate how well a model generalizes to unseen data.

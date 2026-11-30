@@ -1,0 +1,4 @@
+term,definition
+SQL,A language used to query and manage relational databases.
+Index,A database structure that can speed up data retrieval.
+Transaction,A logical unit of database operations.

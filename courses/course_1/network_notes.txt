@@ -1,0 +1,3 @@
+A router forwards packets between different networks.
+A switch connects devices within a local network.
+IPv4 addresses contain 32 bits.
