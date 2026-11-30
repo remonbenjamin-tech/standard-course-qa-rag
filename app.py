@@ -1,18 +1,55 @@
 from pathlib import Path
 
 import gradio as gr
+import spaces
+
+from src.chunking import chunk_records
+from src.loaders import load_all_courses
+from src.rag_pipeline import CourseRAG
+
+from pathlib import Path
+
+import gradio as gr
 
 from src.rag_pipeline import CourseRAG
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
 DATABASE_DIR = PROJECT_DIR / "chroma_db"
+COURSES_DIR = PROJECT_DIR / "courses"
 
 print("Starting Standard Course Q&A RAG System...")
 
 rag = CourseRAG(DATABASE_DIR)
 
+# Hugging Face Spaces does not include our local ChromaDB.
+# Rebuild it automatically from the included synthetic courses.
+if rag.vector_store.count() == 0:
+    print("No vector database found. Building knowledge base...")
 
+    records = load_all_courses(COURSES_DIR)
+
+    chunks = chunk_records(
+        records,
+        chunk_size=120,
+        overlap=30,
+    )
+
+    rag.vector_store.add_chunks(chunks)
+
+    print(
+        "Knowledge base ready:",
+        rag.vector_store.count(),
+        "chunks",
+    )
+else:
+    print(
+        "Existing knowledge base loaded:",
+        rag.vector_store.count(),
+        "chunks",
+    )
+
+@spaces.GPU
 def ask_course(
     question: str,
     course: str,
@@ -151,8 +188,4 @@ relevant course evidence is retrieved.
 
 
 if __name__ == "__main__":
-    demo.launch(
-        server_name="127.0.0.1",
-        share=False,
-        inbrowser=True,
-    )
+    demo.launch()
