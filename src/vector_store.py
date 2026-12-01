@@ -23,10 +23,12 @@ class CourseVectorStore:
         print("Loading embedding model...")
 
         self.embedding_model = SentenceTransformer(
-            EMBEDDING_MODEL
-        )
+             EMBEDDING_MODEL,
+             device="cpu",
+)
 
         print("Embedding model loaded.")
+        print("Embedding device:", self.embedding_model.device)
 
         self.client = chromadb.PersistentClient(
             path=str(database_path)
