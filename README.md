@@ -1,7 +1,19 @@
-# Standard Course Q&A RAG System
+﻿# Standard Course Q&A RAG System
 
 An end-to-end Retrieval-Augmented Generation (RAG) system that answers student questions from indexed course materials while preserving source attribution and refusing unsupported questions.
 
+## Live Demo
+
+**Try the public application:**  
+https://huggingface.co/spaces/Remokhalil/standard-course-qa-rag
+
+### Grounded Answer
+
+![Grounded RAG answer](rag_demo.png)
+
+### Retrieved Source Attribution
+
+![Retrieved source attribution](rag_demo_2.png)
 ## Project Objective
 
 The project builds a searchable knowledge base for multiple courses and supports student Q&A over course materials in PDF, DOCX, CSV, and TXT formats.
@@ -428,3 +440,5 @@ For a public portfolio deployment, use synthetic or openly licensed demonstratio
 **Remon Khalil**
 
 Personal Retrieval-Augmented Generation and NLP learning project.
+
+
